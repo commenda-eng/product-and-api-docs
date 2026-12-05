@@ -215,6 +215,12 @@
               "settings/integrations",
               "settings/commenda-ai"
             ]
+          },
+          {
+            "group": "Integration guides",
+            "pages": [
+              "guides/stripe-incremental-sync"
+            ]
           }
         ]
       },

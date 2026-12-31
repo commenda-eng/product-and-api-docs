@@ -213,7 +213,9 @@
             "group": "Account",
             "pages": [
               "settings/integrations",
-              "settings/commenda-ai"
+              "settings/commenda-ai",
+              "settings/slack",
+              "settings/slack-admin"
             ]
           }
         ]

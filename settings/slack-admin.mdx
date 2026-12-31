@@ -1,80 +1,80 @@
 ---
-title: "Manage Compass for Slack"
+title: "Manage the Commenda Agent for Slack"
 description: "Review Slack permissions, data visibility, connection lifecycle, and troubleshooting."
 ---
 
-Compass uses one workspace installation and a separate personal connection for each user.
+The Commenda Agent uses one workspace installation and a separate personal connection for each user.
 
 ## Who can manage the connection
 
 | Task | Who can do it |
 | --- | --- |
-| Install Compass in a Slack workspace | A Slack member allowed to install apps, or a member whose request is approved. |
+| Install the Commenda Agent in a Slack workspace | A Slack member allowed to install apps, or a member whose request is approved. |
 | Connect a personal account | An active Commenda user who belongs to the installed Slack workspace. |
-| Choose the Commenda account Compass uses | The connected user, from the accounts they can access. |
-| Add Compass to a channel | A Slack member allowed to add apps to that channel. |
+| Choose the Commenda account the agent uses | The connected user, from the accounts they can access. |
+| Add the agent to a channel | A Slack member allowed to add apps to that channel. |
 | Link a Commenda chat to Slack | The owner of that Commenda chat. |
-| Remove Compass from the workspace | A person allowed by the workspace's Slack app policy. |
+| Remove the agent from the workspace | A person allowed by the workspace's Slack app policy. |
 
 The installer doesn't connect everyone else automatically. Each user connects and disconnects their own identity without affecting other users.
 
 ## Slack permissions
 
-The workspace installation grants Compass a Slack bot token.
+The workspace installation grants the Commenda Agent a Slack bot token.
 
-| What Compass does | Slack scopes |
+| What the agent does | Slack scopes |
 | --- | --- |
 | Receive direct mentions | `app_mentions:read` |
 | Use Slack's agent experience and status | `assistant:write` |
-| Read messages where Compass is present | `channels:history`, `groups:history`, `im:history`, `mpim:history` |
+| Read messages where the agent is present | `channels:history`, `groups:history`, `im:history`, `mpim:history` |
 | Read channel and conversation details | `channels:read`, `groups:read`, `im:read`, `mpim:read` |
 | Send answers and private notices | `chat:write`, `chat:write.customize`, `im:write` |
 | Read and send files | `files:read`, `files:write` |
 | Read and add reactions | `reactions:read`, `reactions:write` |
 | Identify the workspace and match users | `team:read`, `users:read`, `users:read.email` |
 
-The personal connection uses `openid`, `email`, and `profile` to verify the user's Slack identity. It doesn't give Commenda a Slack user API token or let Compass act as that person in Slack.
+The personal connection uses `openid`, `email`, and `profile` to verify the user's Slack identity. It doesn't give Commenda a Slack user API token or let the agent act as that person in Slack.
 
 ## Data access and visibility
 
-- Compass uses the connected user's current Commenda permissions.
+- The agent uses the connected user's current Commenda permissions.
 - Connecting Slack doesn't give the user more access in Commenda.
-- Everyone with access to a Slack channel can read the answers Compass posts there.
-- Compass can read earlier messages in a thread where it is present when it needs context.
-- A private channel is available only after someone invites `@Compass`.
-- Removing Compass from Slack disconnects the workspace for everyone. Existing Commenda chats and their histories remain.
+- Everyone with access to a Slack channel can read the answers the agent posts there.
+- The agent can read earlier messages in a thread where it is present when it needs context.
+- A private channel is available only after someone invites the agent.
+- Removing the agent from Slack disconnects the workspace for everyone. Existing Commenda chats and their histories remain.
 
-<Warning>Treat a channel's membership as the audience for every Compass answer posted there. Review the audience before asking for sensitive company information, especially in a channel shared outside your company.</Warning>
+<Warning>Treat a channel's membership as the audience for every answer the agent posts there. Review the audience before asking for sensitive company information, especially in a channel shared outside your company.</Warning>
 
 ## Disconnect your account
 
 1. Open **Settings → Connected apps → Slack**.
 2. Under **Your account**, select **Disconnect**.
 
-Compass stops answering as you in that workspace. The workspace installation and other users' connections stay active.
+The agent stops answering as you in that workspace. The workspace installation and other users' connections stay active.
 
-## Add Compass again
+## Add the Commenda Agent again
 
-If someone removes Compass from Slack:
+If someone removes the agent from Slack:
 
 1. Open **Settings → Connected apps → Slack**.
 2. Select **Add again** for the workspace.
 3. Complete Slack authorization.
-4. Reconnect each personal account that should use Compass.
+4. Reconnect each personal account that should use the agent.
 
-Adding Compass again restores the workspace connection. It doesn't silently reactivate old personal connections or old Slack threads.
+Adding the agent again restores the workspace connection. It doesn't silently reactivate old personal connections or old Slack threads.
 
 ## Troubleshoot the connection
 
-### Compass doesn't answer in a channel
+### The agent doesn't answer in a channel
 
-Confirm that `@Compass` is in the channel. Invite it, then mention `@Compass` in a new message. In an existing thread, use an explicit mention.
+Confirm that the Commenda Agent is in the channel. Invite it, then mention it in a new message. In an existing thread, use an explicit mention.
 
 ### Slack asks for an administrator's approval
 
-Your Slack workspace restricts app installation. Submit the request and ask a Workspace Owner, Workspace Admin, or app manager to approve Compass. After approval, return to Commenda and start **Add to Slack** again.
+Your Slack workspace restricts app installation. Submit the request and ask a Workspace Owner, Workspace Admin, or app manager to approve the Commenda Agent. After approval, return to Commenda and start **Add to Slack** again.
 
-### Compass asks you to connect
+### The agent asks you to connect
 
 The workspace is installed, but your identity isn't connected. Use **Connect Commenda** in Slack or open **Settings → Connected apps → Slack** and select **Connect**.
 
@@ -84,21 +84,21 @@ On the connection page, sign in to Slack. Slack verifies that the account is you
 
 ### You connected the wrong Commenda account
 
-Open **Settings → Connected apps → Slack** and change **Account Compass works in**. New chats use the selected account. Existing chats stay with the account where they began.
+Open **Settings → Connected apps → Slack** and use the account selector. New chats use the selected account. Existing chats stay with the account where they began.
 
 ### A private channel is missing
 
-Invite `@Compass` to the private channel, then reopen the channel picker in Commenda.
+Invite the Commenda Agent to the private channel, then reopen the channel picker in Commenda.
 
 ### The connection link expired
 
 A personal connection link works for 10 minutes. Return to Slack or **Settings → Connected apps → Slack** and select **Connect** again.
 
-### Compass is quiet in a linked thread
+### The agent is quiet in a linked thread
 
-The thread may be muted, or the last reply may look like a message to another person. Mention `@Compass` with a new request to resume the thread.
+The thread may be muted, or the last reply may look like a message to another person. Mention the agent with a new request to resume the thread.
 
-### Compass says the chat belongs to another account
+### The agent says the chat belongs to another account
 
 The Slack thread is linked to a chat in a different Commenda account. Switch the account on the Slack settings page, or start a new chat in a new Slack thread.
 

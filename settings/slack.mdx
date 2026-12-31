@@ -98,12 +98,16 @@ When Compass requests approval, use **Approve** or **Reject** on the request. A 
 
 ## Control a linked thread
 
-| Action | In Commenda | In a Slack channel thread | In a direct message |
-| --- | --- | --- | --- |
-| Mute | Turn off sync or select **Mute**. | Send `@Compass mute`. | Send `mute`. |
-| Resume | Turn sync back on. | Mention `@Compass` with a new request, or send `@Compass unmute`. | Send `unmute`. |
-| Stop the current response | Stop it in the chat. | Send `@Compass stop`. | Send `stop`. |
-| Unlink | Select **Unlink thread**. | Send `@Compass unsync`. | Send `unsync`. |
+In Commenda, turn sync on or off, stop the current response, or select **Unlink thread**.
+
+In Slack, use these messages:
+
+| Action | Channel thread | Direct message |
+| --- | --- | --- |
+| Mute | `@Compass mute` | `mute` |
+| Resume | Mention `@Compass` with a new request, or send `@Compass unmute`. | `unmute` |
+| Stop the current response | `@Compass stop` | `stop` |
+| Unlink | `@Compass unsync` | `unsync` |
 
 Muting keeps the link and history but stops answers from Commenda appearing in that Slack thread. A new mention resumes a channel thread.
 

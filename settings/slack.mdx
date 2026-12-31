@@ -1,0 +1,127 @@
+---
+title: "Use Compass in Slack"
+description: "Install Compass in a Slack workspace, connect your account, and continue Commenda chats from Slack."
+---
+
+Compass for Slack lets you ask Compass questions in a direct message or channel. You can also continue an existing Commenda chat in Slack.
+
+Setup has two parts.
+
+| Connection | Who completes it | What it does |
+| --- | --- | --- |
+| **Slack workspace** | One person with permission to install Slack apps | Adds Compass to one Slack workspace for everyone there. |
+| **Your account** | Each person who uses Compass | Connects that person's Slack identity to their Commenda account and permissions. |
+
+One person installs Compass once per Slack workspace. Each user then connects their own account.
+
+<Note>Install Compass separately in each Slack workspace. An Enterprise Grid organization-wide installation isn't supported.</Note>
+
+## Install Compass in a Slack workspace
+
+You need permission to install apps in the Slack workspace. You don't have to be a Slack admin unless your workspace's app policy requires it.
+
+1. In Commenda, open **Settings** and select **Connected apps**.
+2. Select **Slack**.
+3. Under **Connection**, select **Add to Slack**.
+4. On the Slack authorization page, choose the workspace and select **Allow**.
+5. Return to Commenda. The workspace shows as **Added**.
+
+If Slack requires approval, submit the request. Ask a Workspace Owner, Workspace Admin, or app manager to approve it, then start **Add to Slack** again.
+
+## Connect your account
+
+Every person who wants Compass to answer their Slack messages completes these steps.
+
+1. In Commenda, open **Settings → Connected apps → Slack**.
+2. Under **Your account**, select **Connect**.
+3. Sign in to your own Commenda account.
+4. If asked, sign in to Slack to verify that the Slack account is yours.
+5. If you have access to more than one Commenda account, choose the account Compass should use.
+
+The page shows **You're connected**, and Compass sends you a private confirmation in Slack.
+
+You can also start from Slack. Message Compass and select **Connect Commenda** in its private reply.
+
+## Add Compass to a channel
+
+Invite `@Compass` to each public or private channel where you want to use it. Compass can't read or answer in a channel until it has been added.
+
+Then mention `@Compass` and include your request. Compass replies in a thread.
+
+<Warning>Everyone who can read the channel can read Compass's answers. Use a channel whose membership is appropriate for the Commenda data you're asking about.</Warning>
+
+## Ask Compass in Slack
+
+### In a channel
+
+1. Mention `@Compass` and describe what you need.
+2. Continue the conversation in the thread Compass creates.
+
+Compass can use earlier messages in that Slack thread as context. It answers untagged follow-ups when they are clearly part of the Compass conversation. Mention `@Compass` again if another person has replied, your message could be for a coworker, or the thread was muted.
+
+### In a direct message
+
+Open Compass in Slack and send a message. You don't need to mention it.
+
+If your account isn't connected, Compass holds the request for a limited time. Complete the connection and it continues with that request.
+
+## Continue a Commenda chat in Slack
+
+Only the owner of a Commenda chat can link it to Slack.
+
+1. In the Commenda chat, open the **⋯** menu.
+2. Select **Continue in Slack**.
+3. Choose where to continue:
+   - **Message me** starts a linked direct message.
+   - **Post in a channel** starts a new thread with the chat's title.
+   - **Use an existing thread** links a Slack thread from a message URL.
+4. Review who can see the answers and confirm.
+
+Compass posts a connection message, not the earlier chat history. New messages and answers then appear in Commenda and the linked Slack thread.
+
+A Commenda chat can link to up to 10 Slack threads. Use the Slack mark in Commenda to open the exact linked thread.
+
+## Send files
+
+Attach files to the message that starts or continues a Compass chat.
+
+- You can send up to 25 files in one message.
+- Each file can be up to 25 MB.
+- Compass tells you privately if it can't read or send a file.
+- Files that Compass returns appear in the Slack thread.
+
+## Answer questions and approvals
+
+When Compass asks structured questions, complete every required answer and submit the message.
+
+When Compass requests approval, use **Approve** or **Reject** on the request. A typed reply doesn't approve an action.
+
+## Control a linked thread
+
+| Action | In Commenda | In a Slack channel thread | In a direct message |
+| --- | --- | --- | --- |
+| Mute | Turn off sync or select **Mute**. | Send `@Compass mute`. | Send `mute`. |
+| Resume | Turn sync back on. | Mention `@Compass` with a new request, or send `@Compass unmute`. | Send `unmute`. |
+| Stop the current response | Stop it in the chat. | Send `@Compass stop`. | Send `stop`. |
+| Unlink | Select **Unlink thread**. | Send `@Compass unsync`. | Send `unsync`. |
+
+Muting keeps the link and history but stops answers from Commenda appearing in that Slack thread. A new mention resumes a channel thread.
+
+Unlinking keeps the messages in both places but separates the Slack thread from the Commenda chat. Mention Compass in the Slack thread later to start a new Commenda chat.
+
+## Edit or delete a Slack message
+
+Commenda updates the chat transcript when you edit or delete a Slack message that Compass already captured. Editing a completed request doesn't run it again. Send a new message if you want Compass to reconsider the request.
+
+## Switch Commenda accounts
+
+1. Open **Settings → Connected apps → Slack**.
+2. Under **Account Compass works in**, choose another account.
+
+New Slack chats use the selected account. An existing linked chat stays with the account where it started. Start a new Slack thread to start a chat in the newly selected account.
+
+<Note>Compass for Slack currently connects Compass AI chats. It doesn't yet mirror customer-visible Inbox conversations to Slack.</Note>
+
+## Next step
+
+See [Manage Compass for Slack](/settings/slack-admin) for permissions, data visibility, connection lifecycle, and troubleshooting.
